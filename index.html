@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+        <div class="top-bar">
+            <div class="mode-toggle" id="modeToggle">
+                <button class="tab active" data-mode="stopwatch">⏱ Stopwatch</button>
+                <button class="tab" data-mode="timer">⏲ Timer</button>
+            </div>
+            <label class="theme-toggle" aria-label="Toggle theme">
+                <input type="checkbox" id="themeToggleCheckbox">
+                <span class="toggle-track">
+                    <span class="toggle-icons">
+                        <span class="icon-light">☀️</span>
+                        <span class="icon-dark">🌙</span>
+                    </span>
+                    <span class="toggle-knob"></span>
+                </span>
+            </label>
+        </div>
+        <aside class="splits-panel">
+            <div class="splits-section">
+                <div class="splits-header">
+                    <h2>Splits</h2>
+                    <button id="clearSplits" class="pill secondary" disabled>🧹 Clear</button>
+                </div>
+                <ul id="splits" class="splits-list"></ul>
+            </div>
+
+            <div class="timer-config">
+                <div class="timer-config-header">
+                    <h2>Timer</h2>
+                    <p class="timer-config-subtitle">Set a countdown time</p>
+                </div>
+                <div class="timer-config-body">
+                    <div class="timer-inputs hidden" id="timerInputs">
+                        <label>
+                            Min
+                            <input type="number" id="timerMinutes" min="0" max="599" value="0">
+                        </label>
+                        <label>
+                            Sec
+                            <input type="number" id="timerSeconds" min="0" max="59" value="0">
+                        </label>
+                    </div>
+
+                    <div class="controls timer-controls hidden">
+                        <button id="timerStartBtn" class="pill primary">▶ Start</button>
+                        <button id="timerPauseBtn" class="pill" disabled>⏸ Pause</button>
+                        <button id="timerResetBtn" class="pill secondary" disabled>⟲ Reset</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="stopwatch">
+            <div class="timer-face paused" id="timerFace">
+                <div class="progress-ring">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="progress-ring-track" cx="60" cy="60" r="54" />
+                        <circle class="progress-ring-fg" id="progressRingFg" cx="60" cy="60" r="54" />
+                    </svg>
+                </div>
+                <div class="ring ring-outer"></div>
+                <div class="ring ring-inner"></div>
+                <div class="display stopwatch-display" id="timeDisplay">00:00.00</div>
+                <div class="display timer-display hidden" id="timerDisplay">00:00</div>
+            </div>
+
+            <div class="controls stopwatch-controls">
+                <button id="startBtn" class="pill primary">▶ Start</button>
+                <button id="pauseBtn" class="pill" disabled>⏸ Pause</button>
+                <button id="splitBtn" class="pill" disabled>⏱ Split</button>
+                <button id="resetBtn" class="pill secondary" disabled>⟲ Reset</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
